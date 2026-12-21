@@ -96,7 +96,8 @@ em { font-style: normal; color: var(--amber); }
 @keyframes drift { from { translate: -5% 0; } to { translate: 5% 0; } }
 
 /* Before the painted layers arrive, the hero shows the Sierra painting (Sprout is in it). */
-.hero.fallback .layer { display: none; }
+.hero .art { transition: none; }
+.hero.fallback .layer { visibility: hidden; }
 .hero.fallback .frame > .fallback { display: block; }
 
 .hero-shade { position: absolute; inset: 0; pointer-events: none; background:

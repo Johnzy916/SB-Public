@@ -163,6 +163,8 @@ class Sprout {
     this.look = this.home; this.down = 0; this.react = null; this.nextReact = 0
     this.blinks = []; this.nextBlink = 1 + random() * 2; this.glance = 4 + random() * 4
     this.visible = false; this.t0 = performance.now() / 1000
+    this.firstFrame = new Promise(resolve => { this.finishFrame = resolve })
+    ready.then(() => { if (!ATLAS) this.finishFrame(false) })
     this.resize(); new ResizeObserver(() => this.resize()).observe(canvas)
     // Loading the hero can queue hidden and visible entries together.
     new IntersectionObserver(entries => { this.visible = entries[entries.length - 1].isIntersecting; if (this.visible) this.kick(); if (this.visible && opt.onEnter) opt.onEnter(this) }, {threshold: .15}).observe(canvas)
@@ -184,7 +186,7 @@ class Sprout {
   kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this.frame()) }
   frame() {
     this.raf = 0
-    if (!this.visible || !ATLAS) { if (!ATLAS) ready.then(() => this.kick()); return }
+    if (!this.visible || !ATLAS) { if (!ATLAS) ready.then(() => { if (ATLAS) this.kick() }); return }
     const t = this.now(), still = reduce.matches
 
     // Blinks: random, sometimes doubled.
@@ -233,6 +235,7 @@ class Sprout {
       sway: (p.sway || 0) + (still ? 0 : .035 * sin(t * .9)), flutter: p.flutter || 0, tilt: p.tilt || 0,
       hands, bend: [hips > .5 ? -1 : 1, hips > .5 || wave > .3 ? -1 : 1], grip: ['fist', wave > .3 ? 'open' : 'fist'],
     })
+    if (this.finishFrame) { this.finishFrame(true); this.finishFrame = null }
     this.raf = requestAnimationFrame(() => this.frame())
   }
 }

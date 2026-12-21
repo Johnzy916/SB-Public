@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SteadyBrave · Little lessons for a big life.</title>
 <meta name="description" content="Animated shorts that teach one thing worth knowing, with a laugh and some heart. Feelings, people, money, know-how, body and meaning. Starring Sprout, a slate pebble with two green leaves.">
+<style>
+  html { background: #172640; }
+  #opening { display: none; }
+  .opening #opening { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: #172640; }
+  #opening img { width: min(62vw, 350px); height: auto; opacity: 0; }
+  #opening.branded img { opacity: 1; transition: opacity .15s; }
+  #opening.leaving { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #opening.branded img, #opening.leaving { transition: none; }
+  }
+</style>
 <meta name="theme-color" content="#172640">
 <link rel="canonical" href="https://www.besteadybrave.com/">
 <meta property="og:type" content="website">
@@ -20,14 +31,43 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Sora.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" as="image" href="assets/img/sprout-atlas.webp">
+<link rel="preload" as="image" href="assets/art/hero-sky.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/art/hero-peaks.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/art/hero-ridges.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/art/hero-forest.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/art/hero-cliff.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/SteadyBrave-on-Dark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/site.css?v=5">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preload" as="image" href="assets/img/SB002-cover.webp?v=2" type="image/webp">
+<link id="body-font" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=6">
+
 </head>
 <body>
+<div id="opening" aria-hidden="true"><img src="assets/img/SteadyBrave-on-Dark.svg" alt=""></div>
+<script>
+  // Start independently of the site scripts so a failed request cannot trap the visitor.
+  const finishOpening = (() => {
+    const root = document.documentElement, cover = document.getElementById('opening')
+    root.classList.add('js')
+    if (location.hash || scrollY > 0) { cover.remove(); return () => {} }
+    root.classList.add('opening')
+    const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload'
+    const brand = setTimeout(() => cover.classList.add('branded'), reloading ? 550 : 320)
+    const limit = setTimeout(finish, 4000)
+    function finish() {
+      if (!cover.isConnected || cover.classList.contains('leaving')) return
+      clearTimeout(brand); clearTimeout(limit)
+      const remove = () => { cover.remove(); root.classList.remove('opening') }
+      if (!cover.classList.contains('branded') || matchMedia('(prefers-reduced-motion: reduce)').matches) return remove()
+      cover.classList.add('leaving')
+      setTimeout(remove, 510)
+    }
+    addEventListener('scroll', finish, {once: true})
+    addEventListener('keydown', finish, {once: true})
+    return finish
+  })()
+</script>
 <a class="skip" href="#why">Skip to content</a>
 
 <!-- The sky behind everything: night at the top of the page, sunrise at the bottom. -->
@@ -59,7 +99,7 @@
 <main id="top">
 
 <!-- ───────────── 1 · Before dawn ───────────── -->
-<section class="hero scene" data-scene data-focus-x=".72" data-focus-y=".6" aria-labelledby="hero-title">
+<section class="hero scene fallback" data-scene data-focus-x=".72" data-focus-y=".6" aria-labelledby="hero-title">
   <div class="frame" data-frame>
     <div class="layer" data-depth=".04"><img class="art" data-art="hero-sky" alt=""></div>
     <div class="layer" data-depth=".08"><canvas class="stars" data-stars="hero"></canvas></div>
@@ -72,7 +112,7 @@
       <img class="art" data-art="hero-cliff" alt="">
       <canvas class="sprout sprout-hero" data-sprout="hero" style="--x:2320;--floor:1240" tabindex="0" role="button" aria-label="Sprout, a slate pebble with two green leaves, watching the sunrise from a granite lookout. Press to poke him."></canvas>
     </div>
-    <img class="fallback" src="assets/img/sierra-fallback.webp?v=5" alt="" fetchpriority="high">
+    <img class="fallback" src="assets/img/sierra-fallback.webp?v=5" alt="" fetchpriority="low">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy" data-hero-copy>
@@ -204,7 +244,7 @@
 <div class="vignette" aria-hidden="true"></div>
 
 <script src="js/content.js?v=3"></script>
-<script src="js/sprout.js?v=6"></script>
-<script src="js/site.js?v=7"></script>
+<script src="js/sprout.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 </body>
 </html>

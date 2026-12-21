@@ -19,8 +19,10 @@ function art(img) {
 }
 const hero = $('.hero'), sunrise = $('.sunrise')
 const heroArt = $$('[data-art^="hero-"]', hero)
-hero.classList.add('fallback') // the Sierra painting shows until every layer is in
-Promise.all(heroArt.map(art)).then(ok => hero.classList.toggle('fallback', ok.includes(false)))
+const landscape = Promise.all(heroArt.map(async img => {
+  if (!await art(img)) return false
+  try { await img.decode(); return true } catch { return false }
+}))
 art($('[data-art="sunrise-meadow"]')).then(ok => ok && sunrise.classList.add('has-art'))
 art($('[data-art="why-desk"]')).then(ok => ok && $('.why-art').classList.add('has-art'))
 { const p = new Image(); p.onload = () => root.style.setProperty('--paper-img', 'url(../assets/art/paper-ivory.webp)'); p.src = 'assets/art/paper-ivory.webp' }
@@ -243,7 +245,20 @@ btn.onclick = () => setSound(!root.classList.contains('sound-on'), true)
 try { if (localStorage.getItem('sb-sound') === '1') setSound(true, false) } catch {}
 
 // ── Sprout, three times ──
-new Sprout($('[data-sprout="hero"]'), {mode: 'hero', home: -.7})
+const openingSprout = new Sprout($('[data-sprout="hero"]'), {mode: 'hero', home: -.7})
+const sceneReady = Promise.all([landscape, openingSprout.firstFrame]).then(([layers, drawn]) => {
+  if (drawn && layers.every(Boolean)) hero.classList.remove('fallback')
+  else return $('.fallback', hero).decode()
+})
+const fontLink = $('#body-font')
+const bodyFont = new Promise(resolve => {
+  if (fontLink.sheet) return resolve()
+  fontLink.addEventListener('load', resolve, {once: true})
+  fontLink.addEventListener('error', resolve, {once: true})
+  setTimeout(resolve, 1000)
+}).then(() => document.fonts.load('700 16px Manrope'))
+Promise.allSettled([sceneReady, $('.hero h1 img').decode(), document.fonts.load('600 24px Sora'), bodyFont])
+  .then(() => requestAnimationFrame(finishOpening))
 const hint = $('[data-poke-hint]'), meet = new Sprout($('[data-sprout="meet"]'), {mode: 'meet'})
 meet.c.addEventListener('click', () => hint.classList.add('gone'), {once: true})
 let waved = 0

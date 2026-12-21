@@ -27,7 +27,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir public
-          cp -R index.html assets css js public/
+          cp -R index.html favicon.ico favicon.png assets css js public/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

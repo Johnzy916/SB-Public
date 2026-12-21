@@ -202,7 +202,7 @@ function show(i, focus, userAction = true) {
   let n = 0
   const words = l => l.split(' ').map(w => `<span class="word" style="--i:${n++}">${w}</span>`).join(' ')
   if (ep.next) {
-    card.innerHTML = `<div class="meta"><span>Coming up</span></div><blockquote><span>${words('More little lessons')}</span><span>${words('on the way.')}</span></blockquote><figcaption>Feelings, people, money, know-how, body and meaning, one at a time.</figcaption>`
+    card.innerHTML = `<div class="meta"><span>Coming up</span></div><blockquote><span>${words('More little lessons')}</span><span>${words('on the way.')}</span></blockquote><figcaption>One small thing to try the next time life gets tricky.</figcaption>`
   } else {
     card.innerHTML = `<div class="meta"><span>${ep.shelf}</span><span>${ep.id}</span></div><blockquote>${ep.line.map(l => `<span>${words(l)}</span>`).join('')}</blockquote><figcaption><strong></strong><button class="copy-line" type="button">Copy the line</button></figcaption>`
     card.querySelector('strong').textContent = ep.title

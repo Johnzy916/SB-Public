@@ -41,9 +41,21 @@ function hand(c, x, y, kind, s, angle = 0) {
   else oval(c, 0, 0, 26, 24, INK)
   c.restore()
 }
+// Rotate from the shoulder and elbow in the stone's local frame. As the
+// hand rises toward the viewer, its forward reach is foreshortened.
+function armPose(side, hips, lift, wave, swing) {
+  const raised = side === 1 ? max(lift, wave) : lift
+  const upper = lerp(lerp(43, 25, hips), -21, raised) * PI / 180
+  const fore = lerp(lerp(111, 154, hips), -96 + swing, raised) * PI / 180
+  const shoulder = [side * 196, 262]
+  const elbow = [shoulder[0] + side * 91 * cos(upper), shoulder[1] + 91 * sin(upper)]
+  const reach = 1 - .81 * sin(PI * raised)
+  const wrist = [elbow[0] + side * 104 * cos(fore) * reach, elbow[1] + 104 * sin(fore)]
+  return {shoulder, elbow, wrist, angle: side * raised * (fore + PI / 2)}
+}
 const DEFAULTS = {x: 0, y: 0, size: 1, tilt: 0, sx: 1, sy: 1, look: 0, down: 0, open: 1, brow: 0, arch: 0, frown: 0,
   eyes: 'open', mouth: null, droop: 0, sway: 0, flutter: 0, legs: true, arms: true,
-  feet: [[-96, SOLE, 0], [96, SOLE, 0]], hands: [[-205, 385], [205, 385]], grip: ['fist', 'fist'], bend: [1, 1],
+  feet: [[-96, SOLE, 0], [96, SOLE, 0]], hips: 0, lift: 0, wave: 0, swing: 0,
   top: null, brows: true, alpha: 1}
 function pebble(c, t, a, opt) {
   const o = Object.assign({}, DEFAULTS); for (const k in opt) if (opt[k] !== undefined) o[k] = opt[k]
@@ -83,11 +95,10 @@ function pebble(c, t, a, opt) {
   else if (o.mouth === 'frown') line(c, 'M-16 240 q16 -15 32 0', 8)
   else if (o.mouth === 'flat') line(c, 'M-18 234 h36', 8)
   c.restore()
-  const hands = o.hands.map(([x, y]) => { const r = o.tilt; return [x * cos(r) + (y - 240) * sin(r), 240 - x * sin(r) + (y - 240) * cos(r)] })
-  if (o.arms) for (const s of [-1, 1]) {
-    const [hx, hy] = hands[(s + 1) / 2]
-    limb(c, [s * 196, 262], [hx, hy], 180, -s * .75 * o.bend[(s + 1) / 2], 22)
-    hand(c, hx, hy, o.grip[(s + 1) / 2], s, -o.tilt)
+  if (o.arms) for (const side of [-1, 1]) {
+    const {shoulder, elbow, wrist, angle} = armPose(side, o.hips, o.lift, o.wave, o.swing)
+    joint(c, shoulder, elbow, wrist, 22)
+    hand(c, ...wrist, side === 1 && o.wave > .45 ? 'open' : 'fist', side, angle)
   }
   c.restore()
 }
@@ -123,9 +134,9 @@ const NOTES = {D5: 587.3, E5: 659.3, Fs5: 740, A5: 880, B4: 493.9, A4: 440, D6: 
 const R = {
   hop: {len: 1.05, sound: () => { note(NOTES.D5); note(NOTES.A5, .32, .6) }, pose(u) {
     const up = sin(PI * clamp((u - .14) / .42))
-    return {lift: 150 * up, sy: 1 - .13 * bell(u, .1, .06) - .1 * bell(u, .6, .05) + .06 * up, sx: 1 + .08 * bell(u, .1, .06) + .07 * bell(u, .6, .05) - .03 * up,
+    return {lift: 76 * up, sy: 1 - .13 * bell(u, .1, .06) - .1 * bell(u, .6, .05) + .06 * up, sx: 1 + .08 * bell(u, .1, .06) + .07 * bell(u, .6, .05) - .03 * up,
       eyes: u > .12 && u < .9 ? 'joy' : undefined, mouth: u > .12 && u < .95 ? 'grin' : undefined,
-      flutter: .45 * ring(u, .56, 20, 5) - .25 * up, arms: up, look: 0, down: -.3 * up}
+      flutter: .45 * ring(u, .56, 20, 5) - .25 * up, arms: pulse(u, .03, .37, .29), look: 0, down: -.3 * up}
   }},
   doubletake: {len: 1.5, sound: () => { note(NOTES.B4, .42, .35); note(NOTES.E5, .5, .5) }, pose(u) {
     const snap = out(u, .42, .08)
@@ -147,8 +158,8 @@ const R = {
       sy: 1 - .08 * bell(u, .08, .05) + .04 * bell(u, .2, .08), tilt: .06 * ring(u, .15, 10, 4)}
   }},
   wave: {len: 1.9, sound: () => { note(NOTES.A5, 0, .6, .12); note(NOTES.D6, .18, .8, .1) }, pose(u) {
-    const k = pulse(u, 0, 1.6, .22)
-    return {wave: k, waveX: 45 * sin(u * 13) * k, eyes: u > .1 && u < 1.5 ? 'joy' : undefined, mouth: 'smile', tilt: -.05 * k, flutter: .2 * ring(u, .1, 16, 4)}
+    const k = pulse(u, 0, 1.51, .36)
+    return {wave: k, swing: 14 * sin(u * 11) * k, eyes: u > .1 && u < 1.5 ? 'joy' : undefined, mouth: 'smile', tilt: -.05 * k, flutter: .2 * ring(u, .1, 16, 4)}
   }},
 }
 const CYCLE = ['hop', 'doubletake', 'skeptic', 'sigh', 'spin', 'wave']
@@ -179,7 +190,9 @@ class Sprout {
   }
   play(name) {
     const r = R[name]; if (!r) return
-    this.react = {r, at: this.now()}; r.sound && r.sound(); this.kick()
+    // Blend back from an interrupted gesture on rapid taps.
+    const from = this.currentPose || {}
+    this.react = {r, at: this.now(), from}; r.sound && r.sound(); this.kick()
   }
   poke() { this.play(CYCLE[this.nextReact++ % CYCLE.length]) }
   now() { return performance.now() / 1000 - this.t0 }
@@ -207,9 +220,16 @@ class Sprout {
     if (this.react) {
       const u = t - this.react.at
       if (u > this.react.r.len) this.react = null
-      else p = this.react.r.pose(u)
+      else {
+        p = this.react.r.pose(u)
+        if (u < .14) for (const key of ['hips', 'arms', 'wave', 'swing', 'lift', 'tilt', 'sx', 'sy']) {
+          const rest = key === 'sx' || key === 'sy' ? 1 : 0
+          p[key] = lerp(this.react.from[key] ?? rest, p[key] ?? rest, S(u, 0, .14))
+        }
+      }
     }
 
+    this.currentPose = p
     const g = this.g, k = this.k
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.c.width, this.c.height)
     g.setTransform(k, 0, 0, k, 0, 0)
@@ -221,11 +241,6 @@ class Sprout {
     g.save(); g.translate(0, FLOOR + 4); g.scale(1, .16); g.translate(0, -(FLOOR + 4)); g.fillStyle = grd; g.fillRect(0, FLOOR - 200, LW, 400); g.restore()
 
     const breathe = still ? 0 : .011 * sin(t * 2.1)
-    const hips = p.hips || 0, arms = p.arms || 0, wave = p.wave || 0
-    const hands = [
-      [lerp(lerp(-205, -168, hips), -262, arms), lerp(lerp(385, 330, hips), 150, arms)],
-      [lerp(lerp(lerp(205, 168, hips), 262, arms), 300 + (p.waveX || 0), wave), lerp(lerp(lerp(385, 330, hips), 150, arms), 30, wave)],
-    ]
     pebble(g, still ? 0 : t, ATLAS, {
       x: LW / 2, y: FLOOR - SIZE * 600 - lift, size: SIZE,
       sx: (p.sx ?? 1) - breathe * .4, sy: (p.sy ?? 1) + breathe,
@@ -233,7 +248,7 @@ class Sprout {
       open: p.open !== undefined ? min(p.open, 1 - blink) : 1 - blink,
       eyes: p.eyes, mouth: p.mouth, brow: p.brow || 0, arch: p.arch || 0, frown: p.frown || 0, droop: p.droop || 0,
       sway: (p.sway || 0) + (still ? 0 : .035 * sin(t * .9)), flutter: p.flutter || 0, tilt: p.tilt || 0,
-      hands, bend: [hips > .5 ? -1 : 1, hips > .5 || wave > .3 ? -1 : 1], grip: ['fist', wave > .3 ? 'open' : 'fist'],
+      hips: p.hips, lift: p.arms, wave: p.wave, swing: p.swing,
     })
     if (this.finishFrame) { this.finishFrame(true); this.finishFrame = null }
     this.raf = requestAnimationFrame(() => this.frame())

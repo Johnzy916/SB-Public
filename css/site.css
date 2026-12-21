@@ -175,7 +175,7 @@ em { font-style: normal; color: var(--amber); }
 @media (max-width: 860px) { .meet-grid { grid-template-columns: 1fr; } .sprout-meet { width: min(330px, 76%); } }
 
 /* ── Lessons ── */
-.shelves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
+.shelves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
 .shelf { --tint: var(--teal); position: relative; border-radius: 26px; padding: 26px 26px 30px; color: var(--ink); background: var(--paper) var(--paper-img, none) center / 512px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55), 0 2px 0 rgba(255, 255, 255, .5) inset; transition: transform .6s var(--spring), box-shadow .6s var(--ease); overflow: hidden; isolation: isolate; }
 .shelf[data-tint=coral] { --tint: var(--coral); }
 .shelf[data-tint=amber] { --tint: var(--amber); }
@@ -186,11 +186,11 @@ em { font-style: normal; color: var(--amber); }
 .shelf .pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(40, 30, 20, .18)); transition: transform .8s var(--spring); }
 .shelf:hover .pic img { transform: scale(1.05) translateY(-4px); }
 .shelf .pic .stand-in { width: 46%; aspect-ratio: 1; border-radius: 46% 54% 50% 50%; background: radial-gradient(60% 60% at 38% 34%, color-mix(in srgb, var(--tint) 75%, white), var(--tint) 60%, color-mix(in srgb, var(--tint) 70%, #14253d)); opacity: .85; box-shadow: 0 18px 30px -12px rgba(20, 37, 61, .45); }
-.shelf h3 { font-size: 26px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-.shelf h3::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tint); }
+.shelf h3 { font-size: clamp(20px, 1.65vw, 23px); text-wrap: balance; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.shelf h3::after { flex: none; content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tint); }
 .shelf p { margin: 0; color: #3a4559; font-size: 16px; line-height: 1.55; }
-@media (max-width: 980px) { .shelves { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .shelves { grid-template-columns: 1fr; } .shelf { display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; align-items: center; padding: 18px; } .shelf .pic { margin: 0; grid-row: span 2; } .shelf h3 { font-size: 22px; margin: 0; align-self: end; } .shelf p { font-size: 15px; align-self: start; } }
+@media (max-width: 1120px) { .shelves { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .shelves { grid-template-columns: 1fr; } .shelf { display: grid; grid-template-columns: clamp(68px, 23vw, 112px) minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 18px; } .shelf .pic { margin: 0; grid-row: span 2; } .shelf h3 { font-size: clamp(17px, 5vw, 22px); margin: 0; align-self: end; } .shelf p { font-size: 15px; align-self: start; } }
 
 /* ── Pocket lines ── */
 .episodes { display: grid; grid-template-columns: auto 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }

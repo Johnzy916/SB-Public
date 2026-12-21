@@ -11,24 +11,28 @@ window.SB = {
 
   // The lesson shelves. `art` names a file in assets/art/ (painted by Codex, see art/Art-List.md).
   shelves: [
-    {art: 'shelf-feelings',      tint: 'teal',  name: 'Feelings',
-     text: 'What to do with anger, worry and the “I’m fine” that isn’t.'},
-    {art: 'shelf-conversations', tint: 'coral', name: 'People',
-     text: 'Saying no, saying sorry, and the hard talk you keep rehearsing in the shower.'},
-    {art: 'shelf-money',         tint: 'amber', name: 'Money',
-     text: 'How paychecks, credit and interest actually work. No jargon, no shame.'},
-    {art: 'shelf-home',          tint: 'teal',  name: 'Know-how',
-     text: 'The grown-up stuff nobody demonstrated: leases, repairs, forms and phone calls.'},
-    {art: 'shelf-body',          tint: 'coral', name: 'Body',
-     text: 'Sleep, movement and attention, for the body you actually have.'},
-    {art: 'shelf-meaning',       tint: 'amber', name: 'Meaning',
-     text: 'Old ideas, made tiny: what the Stoics and others knew, in one modern moment.'},
+    {art: 'shelf-feelings', tint: 'teal', name: 'Feelings',
+     text: 'Name what you’re feeling and give yourself a pause before you hit Send.'},
+    {art: 'shelf-conversations', tint: 'coral', name: 'Relationships',
+     text: 'Set a boundary, say you’re sorry, or ask a friend if they want advice or just company.'},
+    {art: 'shelf-meaning', tint: 'amber', name: 'Owning your part',
+     text: 'Try a question from the Stoics when worry takes over. What’s actually up to me?'},
+    {art: 'shelf-thinking', tint: 'teal', name: 'Critical thinking',
+     text: 'Check a claim before you share it. Spot which decisions you can try out and undo.'},
+    {art: 'shelf-home', tint: 'amber', name: 'Life skills',
+     text: 'Read a lease, tackle a small repair, or pull dinner together when the day runs late.'},
+    {art: 'shelf-body', tint: 'teal', name: 'Health & habits',
+     text: 'Build routines for sleep and movement. Catch yourself before a weather check turns into an hour of scrolling.'},
+    {art: 'shelf-worth', tint: 'coral', name: 'Self-worth',
+     text: 'Notice what matters to you, practice gratitude and give yourself credit even on a hard day.'},
+    {art: 'shelf-money', tint: 'amber', name: 'Money',
+     text: 'Every so often, we’ll unpack a money question, like what to look for on your credit report.'},
   ],
 
   // Episodes shown in the phone. Only finished, approved lessons go here.
   // `watch` is the public video link; leave it '' until the episode is posted.
   episodes: [
-    {id: 'SB001', title: 'No Is a Complete Sentence', shelf: 'People',
+    {id: 'SB001', title: 'No Is a Complete Sentence', shelf: 'Relationships',
      line: ['A kind no', 'doesn’t need footnotes.'], cover: 'assets/img/SB001-cover.webp', watch: ''},
     {id: 'SB002', title: 'Name It to Tame It', shelf: 'Feelings',
      line: ['Name the storm.', 'It gets smaller.'], cover: 'assets/img/SB002-cover.webp?v=2', fallback: 'assets/img/SB002-cover.jpg', watch: ''},

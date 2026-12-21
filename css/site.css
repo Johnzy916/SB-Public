@@ -107,7 +107,7 @@ em { font-style: normal; color: var(--amber); }
 .hero h1 img { width: min(560px, 100%); height: auto; filter: drop-shadow(0 6px 30px rgba(0, 0, 0, .35)); }
 .hero h1 { margin-bottom: 18px; }
 .tagline { font: 600 clamp(22px, 2.2vw, 32px)/1.2 var(--display); letter-spacing: -.01em; margin-bottom: 18px; }
-.lede { color: var(--ivory-70); max-width: 32ch; font-size: clamp(16px, 1.15vw, 19px); margin-bottom: 30px; }
+.lede { color: var(--ivory-70); max-width: 32ch; font-size: clamp(16px, 1.15vw, 19px); margin-bottom: 30px; text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 26px; translate: -50% 0; display: grid; justify-items: center; gap: 10px; color: var(--ivory-70); text-decoration: none; font: 600 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
 .scroll-cue i { width: 1.5px; height: 44px; background: linear-gradient(var(--ivory), transparent); transform-origin: top; animation: cue 2.4s var(--ease) infinite; }

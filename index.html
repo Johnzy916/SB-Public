@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SteadyBrave · Little lessons for a big life.</title>
+<meta name="description" content="Animated shorts that teach one thing worth knowing, with a laugh and some heart. Feelings, people, money, know-how, body and meaning. Starring Sprout, a slate pebble with two green leaves.">
+<meta name="theme-color" content="#172640">
+<link rel="canonical" href="https://www.besteadybrave.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SteadyBrave">
+<meta property="og:title" content="SteadyBrave · Little lessons for a big life.">
+<meta property="og:description" content="Things I wish someone had taught me sooner. Animated shorts starring Sprout, a slate pebble with two green leaves.">
+<meta property="og:url" content="https://www.besteadybrave.com/">
+<meta property="og:image" content="https://www.besteadybrave.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/Sprout.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Sora.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="assets/img/sprout-atlas.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=5">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="assets/img/SB002-cover.webp?v=2" type="image/webp">
+</head>
+<body>
+<a class="skip" href="#why">Skip to content</a>
+
+<!-- The sky behind everything: night at the top of the page, sunrise at the bottom. -->
+<div class="sky" aria-hidden="true">
+  <canvas class="stars" data-stars="sky"></canvas>
+  <div class="sky-glow"></div>
+</div>
+
+<header class="nav" data-nav>
+  <a class="nav-logo" href="#top" aria-label="SteadyBrave, back to top">
+    <img src="assets/img/SteadyBrave-on-Dark.svg" alt="" width="196" height="34">
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#sprout">Sprout</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#why">Why</a></li>
+    </ul>
+  </nav>
+  <div class="nav-end">
+    <button class="sound" type="button" data-sound aria-pressed="false" title="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="wave2" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M15.5 9.5l5 5m0-5l-5 5"/></svg>
+      <span class="sr">Sound</span>
+    </button>
+    <a class="btn btn-amber btn-sm" href="#follow">Watch</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────── 1 · Before dawn ───────────── -->
+<section class="hero scene" data-scene data-focus-x=".72" data-focus-y=".6" aria-labelledby="hero-title">
+  <div class="frame" data-frame>
+    <div class="layer" data-depth=".04"><img class="art" data-art="hero-sky" alt=""></div>
+    <div class="layer" data-depth=".08"><canvas class="stars" data-stars="hero"></canvas></div>
+    <div class="layer sun-layer" data-depth=".1"><div class="sun" data-sun></div></div>
+    <div class="layer" data-depth=".14"><img class="art" data-art="hero-peaks" alt=""></div>
+    <div class="layer" data-depth=".26"><img class="art" data-art="hero-ridges" alt=""></div>
+    <div class="layer mist" data-depth=".34" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="layer" data-depth=".55"><img class="art" data-art="hero-forest" alt=""></div>
+    <div class="layer" data-depth=".8">
+      <img class="art" data-art="hero-cliff" alt="">
+      <canvas class="sprout sprout-hero" data-sprout="hero" style="--x:2320;--floor:1240" tabindex="0" role="button" aria-label="Sprout, a slate pebble with two green leaves, watching the sunrise from a granite lookout. Press to poke him."></canvas>
+    </div>
+    <img class="fallback" src="assets/img/sierra-fallback.webp?v=5" alt="" fetchpriority="high">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy" data-hero-copy>
+    <h1 id="hero-title"><img src="assets/img/SteadyBrave-on-Dark.svg" alt="SteadyBrave" width="700" height="120"></h1>
+    <p class="tagline">Little lessons for a big life.</p>
+    <p class="lede">Animated shorts that teach one thing worth knowing, with a laugh and some heart.</p>
+    <div class="cta">
+      <a class="btn btn-amber" href="#lessons">See what you’ll learn</a>
+      <a class="btn btn-ghost" href="#sprout">Meet Sprout</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#why"><span>Scroll to sunrise</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ───────────── 2 · Night: why ───────────── -->
+<section class="why on-sky" id="why" aria-labelledby="why-title">
+  <div class="wrap why-grid">
+    <figure class="why-art" data-reveal>
+      <img class="art spot" data-art="why-desk" alt="A lamp-lit desk at night: an open notebook, a steaming mug, worn books and a tiny seedling growing out of a cracked stone." loading="lazy">
+      <div class="lamp-glow" aria-hidden="true"></div>
+    </figure>
+    <div class="why-copy">
+      <p class="eyebrow" data-reveal>Why SteadyBrave</p>
+      <h2 id="why-title" data-reveal>Nobody arrives with an owner’s manual.</h2>
+      <p data-reveal>I had a rough start, and for years I ran patterns I never chose: reactions, habits and beliefs I’d simply picked up along the way. Things changed when I started looking inward. Stoicism. Meditation. How to handle anger, how to have a hard conversation, how to stop blaming and take my life back.</p>
+      <p data-reveal>Along the way I kept thinking, <em>why didn’t anyone teach me this sooner?</em> A few of those little things changed everything.</p>
+      <p data-reveal>SteadyBrave is me handing them to you sooner. One short lesson at a time, starring a pebble who makes the mistakes so you don’t have to.</p>
+      <p class="sig" data-reveal><span>— A fellow human being</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 3 · Meet Sprout ───────────── -->
+<section class="meet paper" id="sprout" aria-labelledby="meet-title">
+  <div class="wrap meet-grid">
+    <div class="meet-stage">
+      <canvas class="sprout sprout-meet" data-sprout="meet" tabindex="0" role="button" aria-label="Sprout. Press to poke him and see how he reacts."></canvas>
+      <p class="poke-hint" data-poke-hint><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20 C 12 22, 26 16, 34 5 M27 5 h7 v7"/></svg>Go on. Poke him.</p>
+    </div>
+    <div class="meet-copy">
+      <p class="eyebrow" data-reveal>Meet Sprout</p>
+      <h2 id="meet-title" data-reveal>The stone is steady.<br><span class="amber-ink">The sprout is brave.</span></h2>
+      <p data-reveal>Sprout is a slate pebble with two green leaves: something soft and alive, growing out of something hard. He’s earnest, inventive and now and then the architect of his own absurd problems.</p>
+      <p data-reveal>He never says a word. But if you’ve ever practiced saying “no” in the mirror and then said “yes” on the phone, you and Sprout have a lot in common.</p>
+      <dl class="facts" data-reveal>
+        <div><dt>Words spoken</dt><dd>0</dd></div>
+        <div><dt>Sighs, hms and tiny “ha!”s</dt><dd>Plenty</dd></div>
+        <div><dt>Leaves</dt><dd>2, and they never lie</dd></div>
+        <div><dt>Favorite pastime</dt><dd>Trying again</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 4 · Blue hour: lessons ───────────── -->
+<section class="lessons on-sky" id="lessons" aria-labelledby="lessons-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>What you’ll learn</p>
+      <h2 id="lessons-title" data-reveal>One thing worth knowing.<br>About a minute. Yours to keep.</h2>
+      <p class="sub" data-reveal>The stuff school skipped. Each short gives you a line to borrow, a choice to try or a question to carry, and it works wherever you’re starting from.</p>
+    </header>
+    <ul class="shelves" data-shelves></ul>
+  </div>
+</section>
+
+<!-- ───────────── 5 · Dawn: pocket lines ───────────── -->
+<section class="pocket on-sky" id="pocket" aria-labelledby="pocket-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Pocket lines</p>
+      <h2 id="pocket-title" data-reveal>Every lesson ends with one sentence small enough to carry.</h2>
+      <p class="sub" data-reveal>Screenshot it. Say it to yourself when the moment comes.</p>
+    </header>
+    <div class="episodes" data-episodes>
+      <div class="phone" data-reveal>
+        <div class="phone-screen" data-phone></div>
+      </div>
+      <div class="ep-side">
+        <div class="ep-tabs" role="tablist" aria-label="Lessons" data-tabs></div>
+        <figure class="pocket-card" data-card aria-live="polite"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 6 · Sunrise ───────────── -->
+<section class="sunrise scene" id="follow" data-scene data-focus-x=".5" data-focus-y=".72" aria-labelledby="follow-title">
+  <div class="frame" data-frame>
+    <div class="layer" data-depth=".3"><img class="art" data-art="sunrise-meadow" alt="" loading="lazy"></div>
+    <div class="layer painted-fallback" data-depth=".3" aria-hidden="true">
+      <svg viewBox="0 0 3200 1800" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="sf-sun" cx="1600" cy="820" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf"/><stop offset=".08" stop-color="#ffd27a"/><stop offset=".35" stop-color="#f6a45c" stop-opacity=".7"/><stop offset="1" stop-color="#f6a45c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sf-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c6aa0"/><stop offset="1" stop-color="#c98a7a"/></linearGradient>
+          <linearGradient id="sf-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5d86"/><stop offset="1" stop-color="#2f4766"/></linearGradient>
+          <linearGradient id="sf-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25404a"/><stop offset="1" stop-color="#16262f"/></linearGradient>
+        </defs>
+        <rect width="3200" height="1800" fill="url(#sf-sun)"/>
+        <path fill="url(#sf-a)" d="M0 1000 L180 930 L330 960 L520 860 L700 930 L860 880 L1040 960 L1250 900 L1420 960 L1600 940 L1800 960 L1980 880 L2160 940 L2330 860 L2520 920 L2700 870 L2900 940 L3200 900 V1800 H0Z"/>
+        <path fill="url(#sf-b)" d="M0 1180 C300 1090 520 1150 760 1110 S1240 1060 1520 1130 S2080 1070 2380 1120 S2900 1080 3200 1130 V1800 H0Z"/>
+        <path fill="url(#sf-c)" d="M0 1560 C260 1500 560 1540 820 1520 C1080 1500 1250 1490 1350 1480 L1850 1480 C2060 1490 2320 1450 2600 1500 C2860 1540 3040 1500 3200 1520 V1800 H0Z"/>
+      </svg>
+    </div>
+    <div class="layer" data-depth=".3">
+      <canvas class="sprout sprout-end" data-sprout="end" style="--x:1600;--floor:1480" tabindex="0" role="button" aria-label="Sprout waving in the morning sun. Press to poke him."></canvas>
+    </div>
+  </div>
+  <div class="sunrise-shade" aria-hidden="true"></div>
+  <div class="sunrise-copy wrap">
+    <p class="eyebrow" data-reveal>Come watch</p>
+    <h2 id="follow-title" data-reveal>Little lessons for a big life.</h2>
+    <p class="bio" data-reveal>Things I wish someone had taught me sooner.</p>
+    <ul class="follow" data-follow data-reveal></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <img src="assets/img/Sprout.svg" alt="" width="44" height="44">
+    <p>© <span data-year>2026</span> SteadyBrave. Made with care.</p>
+    <a class="to-top" href="#top">Back to the stars ↑</a>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<script src="js/content.js?v=3"></script>
+<script src="js/sprout.js?v=6"></script>
+<script src="js/site.js?v=7"></script>
+</body>
+</html>

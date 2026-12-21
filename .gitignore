@@ -1,0 +1,20 @@
+# Only the public site and its deployment configuration belong here.
+/*
+!/.gitignore
+!/index.html
+!/assets/
+!/css/
+!/js/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
+
+# Keep notes, credentials and editor files local, even inside allowed folders.
+*.[mM][dD]
+.env*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
